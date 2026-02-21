@@ -1,0 +1,48 @@
+#Python
+__pycache__/
+*.pyc[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+*.manifest
+*.spec
+
+# Conda/Virtual Environments
+.conda/
+envs/
+*.conda
+conda-meta/
+
+# VS Code
+.vscode/*
+
+#OS files
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# Environment variables
+.env
+.env*
+
+# Jupyter Notebook files
+.ipynb_checkpoints/
+*.ipynb_metadata/
+
+# Log files
+*.log
+*.pid
+*.seed
+
+# Data/Simulation outputs
+output/
+data/
+*.csv
+*.parquet
+!example_data/*.csv
