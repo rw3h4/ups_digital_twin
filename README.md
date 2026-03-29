@@ -1,7 +1,38 @@
-# UPS Digital Twin: Architecture & System Breakdown
+# UPS Digital Twin: Architecture & System Breakdown - Web-Based Simulation
+A real-time **Uninterruptible Power Supply (UPS) digital twin** built with Python and Flask, featuring alive web dashboard for visualization, control and fault simulation.
 
-## Overview
+This project models a **100KVA, 3-Phase Online Double-Conversion UPS** operating under East African grid conditions (415/240VAC, 50Hz) and is designed as a foundation for 
 
-This is a Python--based digital twin of a 100KVA Online Double Conversion 3 Phase Uninterruptible Power Supply (UPS) system.
+- Microgrid Simulation
+- SCADA/EMS prototyping
+- Power Systems Education
+- Digital Twin Research 
 
-The UPS has been modeled based on the IEC:60038 electrical grid conformance.
+---
+
+## Features
+
+### Real-Time Simulation
+- Continous UPS Simulation loop (background thread)
+- Adjustable simulation speed
+- Live system state updates via REST API
+
+### Interactive Dashboard 
+- Web-based UI
+- Real-time metrics 
+    - Input/Output power
+    - Load percentage 
+    - Battery State of Charge (SOC)
+- Event log display
+
+### Control Interface 
+- Load adjustment (0-100%)
+- UPS mode control
+- Pause/Resume simulation 
+- Speed scaling (x1, x2, x5)
+
+### Fault Injection 
+Simulate realistic grid conditions:
+- Voltage Sag 
+- Voltage Surge 
+- Total Outage 

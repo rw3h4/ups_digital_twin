@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100KVA UPS Digital Twin</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+
+<body>
+    <div class="header">
+        <h1>100KVA Online Double Conversion - UPS Digital Twin</h1>
+        <div class="controls">
+            <button onclick="togglePause()">Pause</button>
+            <button onclick="setSpeed(1)">x1</button>
+            <button onclick="setSpeed(5)">x5</button>
+            <button onclick="setSpeed(10)">x10</button>
+        </div>
+    </div>
+
+    <div class="metrics">
+        <div class="metric">
+            <label>Input Power</label>
+            <span id="input_kw">0.0</span> kW
+        </div>
+        <div class="metric">
+            <label>Output Power</label>
+            <span id="output_kw">0.0</span> kW
+        </div>
+        <div class="metric">
+            <label>Load</label>
+            <span id="load_pct">0%</span>
+        </div>
+        <div class="metric">
+            <label>Battery</label>
+            <span id="battery_soc">0%</span>
+        </div>
+    </div>
+
+    <div class="controls-section">
+        <label>Load Control (%)</label>
+        <input type="range" min="0" max="100" value="60" id="load_slider" oninput="setLoad(this.value)">
+    </div>
+
+    <div class="faults">
+        <button onclick="selectFault('none')">Normal</button>
+        <button onclick="selectFault('sag')">Voltage Sag</button>
+        <button onclick="selectFault('surge')">Voltage Surge</button>
+        <button onclick="selectFault('outage')">Grid Outage</button>
+        <button onclick="toggleFault()">Inject/Clear Fault</button>
+    </div>
+
+    <div class="event-log-container">
+        <h3>System Events</h3>
+        <div class="event-log" id="event_log">
+            No Events
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+
+</html>
