@@ -1,64 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>100KVA UPS Digital Twin</title>
-    <link rel="stylesheet" href="/static/css/dashboard.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPS Digital Twin</title>
+  <link rel="stylesheet" href="/static/css/dashboard.css">
 </head>
-
 <body>
-    <div class="header">
-        <h1>100KVA Online Double Conversion - UPS Digital Twin</h1>
-        <div class="controls">
-            <button onclick="togglePause()">Pause</button>
-            <button onclick="setSpeed(1)">x1</button>
-            <button onclick="setSpeed(5)">x5</button>
-            <button onclick="setSpeed(10)">x10</button>
-        </div>
+
+  <div class="header">
+    <div>
+      <h1>UPS Digital Twin</h1>
+      <div class="subheading">100 kVA · 3-Phase · East African Grid · Historian Enabled</div>
     </div>
 
-    <div class="metrics">
-        <div class="metric">
-            <label>Input Power</label>
-            <span id="input_kw">0.0</span> kW
-        </div>
-        <div class="metric">
-            <label>Output Power</label>
-            <span id="output_kw">0.0</span> kW
-        </div>
-        <div class="metric">
-            <label>Load</label>
-            <span id="load_pct">0%</span>
-        </div>
-        <div class="metric">
-            <label>Battery</label>
-            <span id="battery_soc">0%</span>
-        </div>
+    <div class="controls">
+      <button class="btn" id="btn-pause" onclick="togglePause()">Pause</button>
+      <button class="btn" onclick="setSpeed(1)">×1</button>
+      <button class="btn" onclick="setSpeed(2)">×2</button>
+      <button class="btn" onclick="setSpeed(5)">×5</button>
+      <button class="btn" onclick="setSpeed(10)">×10</button>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <label>Mode</label>
+      <span id="mode_text">ONLINE</span>
     </div>
 
-    <div class="controls-section">
-        <label>Load Control (%)</label>
-        <input type="range" min="0" max="100" value="60" id="load_slider" oninput="setLoad(this.value)">
+    <div class="metric">
+      <label>Input Power</label>
+      <span id="input_kw">0.0 kW</span>
     </div>
 
-    <div class="faults">
-        <button onclick="selectFault('none')">Normal</button>
-        <button onclick="selectFault('sag')">Voltage Sag</button>
-        <button onclick="selectFault('surge')">Voltage Surge</button>
-        <button onclick="selectFault('outage')">Grid Outage</button>
-        <button onclick="toggleFault()">Inject/Clear Fault</button>
+    <div class="metric">
+      <label>Output Power</label>
+      <span id="output_kw">0.0 kW</span>
     </div>
 
-    <div class="event-log-container">
-        <h3>System Events</h3>
-        <div class="event-log" id="event_log">
-            No Events
-        </div>
+    <div class="metric">
+      <label>Load</label>
+      <span id="load_pct">0%</span>
     </div>
 
-    <script src="/static/js/dashboard.js"></script>
+    <div class="metric">
+      <label>Battery SOC</label>
+      <span id="battery_soc">0%</span>
+    </div>
+
+    <div class="metric">
+      <label>UPS Temp</label>
+      <span id="ups_temp">0 °C</span>
+    </div>
+  </div>
+
+  <div class="controls-section panel">
+    <div class="panel-title">Control</div>
+
+    <div class="control-group">
+      <label for="load_slider">Load</label>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        id="load_slider"
+        oninput="setLoad(this.value)"
+      >
+      <div class="inline-value" id="load_slider_value">50%</div>
+    </div>
+
+    <div class="control-group">
+      <label>Fault Injection</label>
+      <div class="faults">
+        <button class="btn" onclick="selectFault('none')">Normal</button>
+        <button class="btn" onclick="selectFault('sag')">Voltage Sag</button>
+        <button class="btn" onclick="selectFault('surge')">Voltage Surge</button>
+        <button class="btn" onclick="selectFault('outage')">Grid Outage</button>
+        <button class="btn" onclick="selectFault('freq_drift')">Freq Drift</button>
+        <button class="btn" onclick="selectFault('harmonics')">Harmonics</button>
+        <button class="btn danger" onclick="toggleFault()">Inject / Clear Fault</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="historian-kpis">
+    <div class="metric">
+      <label>Logged Samples</label>
+      <span id="kpi_rows">0</span>
+    </div>
+
+    <div class="metric">
+      <label>Logged Events</label>
+      <span id="kpi_events">0</span>
+    </div>
+
+    <div class="metric">
+      <label>Average Load</label>
+      <span id="kpi_avg_load">0%</span>
+    </div>
+
+    <div class="metric">
+      <label>Minimum SOC</label>
+      <span id="kpi_min_soc">0%</span>
+    </div>
+
+    <div class="metric">
+      <label>Max UPS Temp</label>
+      <span id="kpi_max_temp">0 °C</span>
+    </div>
+
+    <div class="metric">
+      <label>Average Efficiency</label>
+      <span id="kpi_avg_eff">0%</span>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="panel">
+      <div class="panel-title">Load Trend</div>
+      <canvas id="chart_load" class="trend-chart"></canvas>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Battery SOC Trend</div>
+      <canvas id="chart_soc" class="trend-chart"></canvas>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">UPS Temperature Trend</div>
+      <canvas id="chart_temp" class="trend-chart"></canvas>
+    </div>
+  </div>
+
+  <div class="bottom-grid">
+    <div class="panel">
+      <div class="panel-title">Live Event Log</div>
+      <div class="event-log" id="event_log">No events</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Historian Event Log</div>
+      <div class="event-log" id="historian_event_log">No logged events</div>
+    </div>
+  </div>
+
+  <script src="/static/js/dashboard.js"></script>
 </body>
-
 </html>

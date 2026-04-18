@@ -547,9 +547,9 @@ class UPSSimulator:
         
             # Simple model: temp rises with load, dissipates towards ambient
             ambient = 28.0
-            heat_generation = (1 - self.state.efficiency / 100) * load_kw * 0.05
-            cooling = 0.02 * (self.state.temperature - ambient)
-            self.state.temperature = self._clamp(self.state.temperature + heat_generation - cooling, 20, 55)
+            heat_generation = (1 - self.state.efficiency / 100) * load_kw * 0.5  # Increased coefficient for visible change
+            cooling = 0.1 * (self.state.temperature - ambient)
+            self.state.temperature = self._clamp(self.state.temperature + (heat_generation - cooling) * dt, 20, 85)
         
             self.state.tick += 1
             self.state.timestamp = time.time()
